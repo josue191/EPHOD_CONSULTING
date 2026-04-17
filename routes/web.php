@@ -28,6 +28,9 @@ Route::get('/en-cours-de-realisation', [RealisationController::class, 'indexEnCo
 Route::get('/offres-d-emploi', [OffreController::class, 'indexPublic'])->name('careers');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
+// Public settings (email, phone, address, social links…)
+Route::get('settings-public', [AdminSetting::class, 'publicSettings'])->name('settings.public');
+
 // SEO
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 

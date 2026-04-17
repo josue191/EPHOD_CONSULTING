@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Partenaire;
 use App\Traits\HandlesUploads;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Http\Requests\StorePartenaireRequest;
 use App\Http\Requests\UpdatePartenaireRequest;
 
@@ -33,6 +34,7 @@ class PartenaireController extends Controller
         }
 
         Partenaire::create($data);
+        Cache::forget('home_partners');
 
         return redirect()->route('admin.partenaires.index')->with('success', 'Partenaire ajouté.');
     }
@@ -52,6 +54,7 @@ class PartenaireController extends Controller
         }
 
         $partenaire->update($data);
+        Cache::forget('home_partners');
 
         return redirect()->route('admin.partenaires.index')->with('success', 'Partenaire mis à jour avec succès.');
     }
@@ -60,6 +63,7 @@ class PartenaireController extends Controller
     {
         $this->deleteFile($partenaire->logo_path);
         $partenaire->delete();
+        Cache::forget('home_partners');
 
         return redirect()->route('admin.partenaires.index')->with('success', 'Partenaire supprimé.');
     }

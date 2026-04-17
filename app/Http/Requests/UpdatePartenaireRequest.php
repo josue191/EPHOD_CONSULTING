@@ -16,7 +16,7 @@ class UpdatePartenaireRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'website_url' => 'nullable|url',
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:1024|dimensions:max_width=600,max_height=600',
         ];
     }
 }

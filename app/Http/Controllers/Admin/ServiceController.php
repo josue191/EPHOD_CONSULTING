@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Http\Requests\StoreServiceRequest;
 use App\Http\Requests\UpdateServiceRequest;
 
@@ -24,6 +25,7 @@ class ServiceController extends Controller
     public function store(StoreServiceRequest $request)
     {
         Service::create($request->validated());
+        Cache::forget('home_services');
 
         return redirect()->route('admin.services.index')->with('success', 'Service ajouté avec succès.');
     }
@@ -36,6 +38,7 @@ class ServiceController extends Controller
     public function update(UpdateServiceRequest $request, Service $service)
     {
         $service->update($request->validated());
+        Cache::forget('home_services');
 
         return redirect()->route('admin.services.index')->with('success', 'Service mis à jour avec succès.');
     }
@@ -43,6 +46,7 @@ class ServiceController extends Controller
     public function destroy(Service $service)
     {
         $service->delete();
+        Cache::forget('home_services');
         return redirect()->route('admin.services.index')->with('success', 'Service supprimé.');
     }
 }

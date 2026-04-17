@@ -46,7 +46,7 @@
                                                 </div>
                                             @endif
                                             <input type="file" id="logo" name="logo" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100" />
-                                            <p class="text-xs text-gray-500 mt-1 italic">Laissez vide pour conserver le logo actuel.</p>
+                                            <p class="text-xs text-red-600 mt-2 font-medium">Recommandé : Max 600x600 pixels, moins de 1Mo. Laissez vide pour conserver l'actuel.</p>
                                             <x-input-error class="mt-2" :messages="$errors->get('logo')" />
                                         </div>
                                     </div>

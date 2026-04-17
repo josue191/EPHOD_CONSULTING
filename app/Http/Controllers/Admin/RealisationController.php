@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Realisation;
 use App\Traits\HandlesUploads;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Http\Requests\StoreRealisationRequest;
 use App\Http\Requests\UpdateRealisationRequest;
 
@@ -37,6 +38,7 @@ class RealisationController extends Controller
         }
 
         Realisation::create($data);
+        Cache::forget('home_latest_projects');
 
         return redirect()->route('admin.realisations.index')->with('success', 'Réalisation ajoutée avec succès.');
     }
@@ -61,6 +63,7 @@ class RealisationController extends Controller
         }
 
         $realisation->update($data);
+        Cache::forget('home_latest_projects');
 
         return redirect()->route('admin.realisations.index')->with('success', 'Réalisation mise à jour avec succès.');
     }
@@ -70,6 +73,7 @@ class RealisationController extends Controller
         $this->deleteFile($realisation->image_path);
         $this->deleteFile($realisation->pdf_path);
         $realisation->delete();
+        Cache::forget('home_latest_projects');
 
         return redirect()->route('admin.realisations.index')->with('success', 'Projet supprimé.');
     }
