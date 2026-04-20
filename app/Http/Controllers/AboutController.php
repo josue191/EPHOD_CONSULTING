@@ -28,7 +28,7 @@ class AboutController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'poste_fr' => 'required|string|max:255',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:20480',
         ]);
 
         $data = $request->all();

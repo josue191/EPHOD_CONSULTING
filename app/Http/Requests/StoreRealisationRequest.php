@@ -21,7 +21,7 @@ class StoreRealisationRequest extends FormRequest
             'client' => 'nullable|string|max:255',
             'sector' => 'nullable|string|max:255',
             'status' => 'required|in:IN_PROGRESS,COMPLETED',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
             'pdf_file' => 'nullable|mimes:pdf|max:10240',
         ];
     }

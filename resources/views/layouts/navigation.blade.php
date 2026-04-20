@@ -16,25 +16,25 @@
                         Dashboard
                     </x-nav-link>
                     <x-nav-link :href="route('admin.services.index')" :active="request()->routeIs('admin.services.*')">
-                        {{ __('Services') }}
+                        {{ __('messages.nav.services') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.realisations.index')" :active="request()->routeIs('admin.realisations.*')">
-                        {{ __('Projets') }}
+                        {{ __('messages.nav.projects') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.offres.index')" :active="request()->routeIs('admin.offres.*')">
-                        {{ __('Offres') }}
+                        {{ __('messages.nav.careers') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.consultants.index')" :active="request()->routeIs('admin.consultants.*')">
-                        {{ __('Équipe') }}
+                        {{ __('messages.nav.team') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.partenaires.index')" :active="request()->routeIs('admin.partenaires.*')">
-                        {{ __('Partenaires') }}
+                        {{ __('messages.nav.partners') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.messages.index')" :active="request()->routeIs('admin.messages.*')">
-                        Messages
+                        {{ __('messages.nav.messages') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.settings.index')" :active="request()->routeIs('admin.settings.index')">
-                        Paramètres
+                        {{ __('messages.nav.settings') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -92,25 +92,25 @@
                 Dashboard
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.services.index')" :active="request()->routeIs('admin.services.*')">
-                {{ __('Services') }}
+                {{ __('messages.nav.services') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.realisations.index')" :active="request()->routeIs('admin.realisations.*')">
-                {{ __('Projets') }}
+                {{ __('messages.nav.projects') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.offres.index')" :active="request()->routeIs('admin.offres.*')">
-                {{ __('Offres') }}
+                {{ __('messages.nav.careers') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.consultants.index')" :active="request()->routeIs('admin.consultants.*')">
-                {{ __('Équipe') }}
+                {{ __('messages.nav.team') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.partenaires.index')" :active="request()->routeIs('admin.partenaires.*')">
-                {{ __('Partenaires') }}
+                {{ __('messages.nav.partners') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.messages.index')" :active="request()->routeIs('admin.messages.*')">
-                Messages
+                {{ __('messages.nav.messages') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.settings.index')" :active="request()->routeIs('admin.settings.index')">
-                Paramètres
+                {{ __('messages.nav.settings') }}
             </x-responsive-nav-link>
         </div>
 

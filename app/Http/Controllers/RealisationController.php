@@ -53,7 +53,7 @@ class RealisationController extends Controller
     {
         $request->validate([
             'title_fr' => 'required|string|max:255',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:20480',
             'pdf_file' => 'nullable|mimes:pdf|max:5120', // 5MB max for PDF
         ]);
 

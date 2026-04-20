@@ -6,7 +6,11 @@ return [
         'about' => 'À Propos',
         'services' => 'Services',
         'projects' => 'Réalisations',
-        'careers' => 'Carrières',
+        'careers' => 'Offres',
+        'team' => 'Équipe',
+        'partners' => 'Partenaires',
+        'messages' => 'Messages',
+        'settings' => 'Paramètres',
         'contact' => 'Contact',
     ],
     'sections' => [

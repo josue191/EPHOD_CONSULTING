@@ -14,6 +14,7 @@ class Realisation extends Model
         'title_en',
         'description_fr',
         'description_en',
+        'client_name',
         'image_path',
         'pdf_path',
         'status',

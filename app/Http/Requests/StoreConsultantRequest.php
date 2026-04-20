@@ -19,7 +19,7 @@ class StoreConsultantRequest extends FormRequest
             'poste_en' => 'required|string|max:255',
             'bio_fr' => 'nullable|string',
             'bio_en' => 'nullable|string',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
             'linkedin_url' => 'nullable|url',
         ];
     }
