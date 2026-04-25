@@ -8,43 +8,41 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead>
-                            <tr class="bg-gray-50/50">
-                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-widest border-b">Candidat</th>
-                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-widest border-b">Offre</th>
-                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-widest border-b">Date</th>
-                                <th class="px-6 py-4 text-right text-xs font-bold text-gray-500 uppercase tracking-widest border-b">Gestion</th>
+                <div class="p-6 text-gray-900 overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 border rounded-lg">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Candidat</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Offre</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Date</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Gestion</th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-100">
+                        <tbody class="bg-white divide-y divide-gray-200">
                             @forelse($candidatures as $candidature)
-                            <tr class="hover:bg-blue-50/30 transition-all duration-200">
-                                <td class="px-6 py-6 whitespace-nowrap">
+                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex flex-col">
                                         <span class="text-sm font-semibold text-gray-900">{{ $candidature->nom }}</span>
-                                        <span class="text-xs text-gray-400">{{ $candidature->email }}</span>
+                                        <span class="text-xs text-gray-500">{{ $candidature->email }}</span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-6 whitespace-nowrap">
+                                <td class="px-6 py-4 whitespace-nowrap">
                                     <span class="text-sm text-gray-700">{{ $candidature->offre->position_fr ?? 'Offre inconnue' }}</span>
                                 </td>
-                                <td class="px-6 py-6 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                     {{ $candidature->created_at->format('d/m/Y H:i') }}
                                 </td>
-                                <td class="px-6 py-6 whitespace-nowrap text-right">
-                                    <div class="flex justify-end items-center space-x-4">
-                                        <a href="{{ route('admin.candidatures.show', $candidature) }}" class="text-blue-600 hover:text-blue-800 text-[11px] font-bold uppercase tracking-widest border-b-2 border-transparent hover:border-blue-600 transition-all">
+                                <td class="px-6 py-4 whitespace-nowrap text-right">
+                                    <div class="flex justify-end items-center space-x-2">
+                                        <a href="{{ route('admin.candidatures.show', $candidature) }}" class="inline-flex items-center px-3 py-1.5 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
                                             Voir
                                         </a>
                                         <form action="{{ route('admin.candidatures.destroy', $candidature) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" 
-                                                    class="inline-flex items-center px-3 py-1.5 border border-red-100 text-red-500 text-[10px] font-bold uppercase tracking-widest rounded hover:bg-red-50 transition-all" 
-                                                    onclick="return confirm('Supprimer cette candidature ?')">
-                                                Delete
+                                            <button type="submit" class="inline-flex items-center justify-center px-3 py-1.5 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest bg-red-600 hover:bg-red-500 active:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150" onclick="return confirm('Supprimer cette candidature ?')">
+                                                Supprimer
                                             </button>
                                         </form>
                                     </div>

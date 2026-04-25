@@ -20,6 +20,15 @@ class OffreController extends Controller
     }
 
     /**
+     * Show a single job offer by ID (Public)
+     */
+    public function showPublic($id)
+    {
+        $offre = Offre::findOrFail($id);
+        return compact('offre');
+    }
+
+    /**
      * Admin Index
      */
     public function index()

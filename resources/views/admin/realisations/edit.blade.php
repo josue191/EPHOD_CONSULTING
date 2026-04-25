@@ -57,9 +57,9 @@
                                     <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2 border-blue-200">Informations Complémentaires</h3>
                                     <div class="grid grid-cols-1 gap-4">
                                         <div>
-                                            <x-input-label for="client" :value="__('Client / Organisation')" />
-                                            <x-text-input id="client" name="client" type="text" class="mt-1 block w-full" :value="old('client', $realisation->client)" />
-                                            <x-input-error class="mt-2" :messages="$errors->get('client')" />
+                                            <x-input-label for="client_name" :value="__('Client / Organisation')" />
+                                            <x-text-input id="client_name" name="client_name" type="text" class="mt-1 block w-full" :value="old('client_name', $realisation->client_name)" />
+                                            <x-input-error class="mt-2" :messages="$errors->get('client_name')" />
                                         </div>
                                         <div>
                                             <x-input-label for="sector" :value="__('Secteur d\'activité')" />

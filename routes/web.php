@@ -28,6 +28,7 @@ Route::get('/nos-services', [ServiceController::class, 'index'])->name('services
 Route::get('/nos-realisations', [RealisationController::class, 'indexComplet'])->name('projects.completed');
 Route::get('/en-cours-de-realisation', [RealisationController::class, 'indexEnCours'])->name('projects.ongoing');
 Route::get('/offres-d-emploi', [OffreController::class, 'indexPublic'])->name('careers');
+Route::get('/offres-d-emploi/{id}', [OffreController::class, 'showPublic'])->name('careers.show');
 Route::post('/offres-d-emploi/{id}/postuler', [CandidatureController::class, 'store'])->name('careers.postuler');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
